@@ -7,15 +7,15 @@ on:
 jobs:
   inference-service:
     runs-on: ubuntu-latest
+    # Same base image as intellifutsal_ai_back/Dockerfile, so the tests run on
+    # the production interpreter regardless of which Pythons the runner ships.
+    container: python:3.9-slim
     defaults:
       run:
         working-directory: intellifutsal_ai_back
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.9"
-      - run: pip install -r requirements-dev.txt
+      - run: pip install --no-cache-dir -r requirements-dev.txt
       - run: python -m pytest -q tests
 
   core-backend:
