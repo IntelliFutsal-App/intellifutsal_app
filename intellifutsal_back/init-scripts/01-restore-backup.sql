@@ -343,26 +343,26 @@ INSERT INTO public.coach_teams VALUES (3, 1, 3, true, '2026-02-05 00:00:00+00', 
 -- Data: coaches
 --
 
-INSERT INTO public.coaches VALUES (1, 'Carlos', 'Ramírez', '1988-03-14', 12.00, 'Entrenamiento táctico y desarrollo físico en fútbol sala', 2, true, '2026-03-02 00:22:53.664059+00', '2026-03-02 00:22:53.664059+00');
+INSERT INTO public.coaches VALUES (1, 'Cuerpo', 'Técnico', '1988-01-01', 12.00, 'Entrenamiento táctico y desarrollo físico en fútbol sala', 2, true, '2026-03-02 00:22:53.664059+00', '2026-03-02 00:22:53.664059+00');
 
 --
 -- Data: credentials
 --
 
-INSERT INTO public.credentials VALUES (10, 'samuel.padilla@gmail.com', '$2a$10$aCsHDpzvLWicCXdlsNK2TeggbF9VBx/t5WjoSx9t1D3Y1r0NQPlR2', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:12:06.853914+00', '2026-03-02 01:36:03.453123+00');
-INSERT INTO public.credentials VALUES (11, 'juan.henao@gmail.com', '$2a$10$WnSNX4z4OmCR1DOKaEWU0eQqhEenJy.e6K8nuKk140ZHzeEqer53K', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:12:16.720364+00', '2026-03-02 01:37:04.986748+00');
-INSERT INTO public.credentials VALUES (12, 'nicolas.bermudez@gmail.com', '$2a$10$SZ1lWRXukOwcTO.yTeOcCe2ipayTSaCPQf1TYKlNxwPhzUVjh68zu', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:12:29.622074+00', '2026-03-02 01:37:32.369907+00');
-INSERT INTO public.credentials VALUES (13, 'jose.gimenez@gmail.com', '$2a$10$1NDdWNeNgdLmKaSZ5ZLZC.mlHCFQbZ4tSIN7/3.Tr0xHVZBYIfT32', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:12:52.902484+00', '2026-03-02 01:37:55.706973+00');
-INSERT INTO public.credentials VALUES (2, 'coach@gmail.com', '$2a$10$13j0uS2bEHVQ.e7g2ePcL.ru0F3tHRmTFq9gJvFdjVZYKpz8MjOFi', 'COACH', true, 'ACTIVE', '2026-03-02 00:04:31.926155+00', '2026-03-02 01:32:46.909901+00');
-INSERT INTO public.credentials VALUES (14, 'daniel.cuero@gmail.com', '$2a$10$I9MN54mfhr3zj8.9.T1U/u7uav.73wdaDooA.AV.YINX45/QkdcO6', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:13:04.025288+00', '2026-03-02 01:38:14.324138+00');
-INSERT INTO public.credentials VALUES (1, 'admin@gmail.com', '$2a$10$8UHbbyIqr38IVVcw46KQVugecGQAu2ZiCwyLRQXS49suUnlEpDcTa', 'ADMIN', true, 'ACTIVE', '2026-03-02 00:00:05.038692+00', '2026-03-02 00:00:05.038692+00');
-INSERT INTO public.credentials VALUES (3, 'juan.fernando@gmail.com', '$2a$10$FhLqEFpyX6WfPdEypIYaTuB14VbOIbzKJkeqlXVeX.xUeJc8uW/KC', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:05:17.241808+00', '2026-03-02 00:24:12.238955+00');
-INSERT INTO public.credentials VALUES (4, 'sergio@gmail.com', '$2a$10$JKnJhEPbt3XuUOTSmrv4NuqPYCA6GQQMut07wGEaTuvRncmnIru.q', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:06:41.761603+00', '2026-03-02 00:25:03.663769+00');
-INSERT INTO public.credentials VALUES (5, 'axel.cabal@gmail.com', '$2a$10$TBkD18ZI1TvlRJN.o/zivuHBkhOSyTQWrFS..ugj8R1p8pxK0cj0.', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:07:03.274444+00', '2026-03-02 01:35:43.542174+00');
-INSERT INTO public.credentials VALUES (6, 'jean.carlos@gmail.com', '$2a$10$22m4BhebIcxaHKHp91Y/M.kMlX8epMp9rV.z.yFeeeFsHZ.wugSMu', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:09:26.963017+00', '2026-03-02 01:35:46.486284+00');
-INSERT INTO public.credentials VALUES (7, 'jacobo.salazar@gmail.com', '$2a$10$mRUMRUHMMlJkqkgHiDgrsuBK4JSX9sYr/Ler5Ma0JCfPFqKxer7Bm', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:09:56.323272+00', '2026-03-02 01:35:49.800049+00');
-INSERT INTO public.credentials VALUES (8, 'oscar.salazar@gmail.com', '$2a$10$lENqmLqzaSbYku63tW9Y9OpwMPGW0Ax5njZDuPXwH/ywcyfDPKPMC', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:10:04.490671+00', '2026-03-02 01:35:53.120387+00');
-INSERT INTO public.credentials VALUES (9, 'johan.mulato@gmail.com', '$2a$10$v.VqPPrCVEDwi1YnlxzVJuO3TMyqkP2ADVt/5hyO/LhJMm1OPVgJK', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:11:50.961934+00', '2026-03-02 01:35:58.002674+00');
+INSERT INTO public.credentials VALUES (10, 'usuario10@example.com', '$2b$10$nkw0QUC8g4uV.0FNoqCV0.XLkFb07Dl4qDoqYCGuQNRnWN/6GwZJq', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:12:06.853914+00', '2026-03-02 01:36:03.453123+00');
+INSERT INTO public.credentials VALUES (11, 'usuario11@example.com', '$2b$10$nkw0QUC8g4uV.0FNoqCV0.XLkFb07Dl4qDoqYCGuQNRnWN/6GwZJq', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:12:16.720364+00', '2026-03-02 01:37:04.986748+00');
+INSERT INTO public.credentials VALUES (12, 'usuario12@example.com', '$2b$10$nkw0QUC8g4uV.0FNoqCV0.XLkFb07Dl4qDoqYCGuQNRnWN/6GwZJq', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:12:29.622074+00', '2026-03-02 01:37:32.369907+00');
+INSERT INTO public.credentials VALUES (13, 'usuario13@example.com', '$2b$10$nkw0QUC8g4uV.0FNoqCV0.XLkFb07Dl4qDoqYCGuQNRnWN/6GwZJq', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:12:52.902484+00', '2026-03-02 01:37:55.706973+00');
+INSERT INTO public.credentials VALUES (2, 'usuario02@example.com', '$2b$10$nkw0QUC8g4uV.0FNoqCV0.XLkFb07Dl4qDoqYCGuQNRnWN/6GwZJq', 'COACH', true, 'ACTIVE', '2026-03-02 00:04:31.926155+00', '2026-03-02 01:32:46.909901+00');
+INSERT INTO public.credentials VALUES (14, 'usuario14@example.com', '$2b$10$nkw0QUC8g4uV.0FNoqCV0.XLkFb07Dl4qDoqYCGuQNRnWN/6GwZJq', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:13:04.025288+00', '2026-03-02 01:38:14.324138+00');
+INSERT INTO public.credentials VALUES (1, 'usuario01@example.com', '$2b$10$nkw0QUC8g4uV.0FNoqCV0.XLkFb07Dl4qDoqYCGuQNRnWN/6GwZJq', 'ADMIN', true, 'ACTIVE', '2026-03-02 00:00:05.038692+00', '2026-03-02 00:00:05.038692+00');
+INSERT INTO public.credentials VALUES (3, 'usuario03@example.com', '$2b$10$nkw0QUC8g4uV.0FNoqCV0.XLkFb07Dl4qDoqYCGuQNRnWN/6GwZJq', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:05:17.241808+00', '2026-03-02 00:24:12.238955+00');
+INSERT INTO public.credentials VALUES (4, 'usuario04@example.com', '$2b$10$nkw0QUC8g4uV.0FNoqCV0.XLkFb07Dl4qDoqYCGuQNRnWN/6GwZJq', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:06:41.761603+00', '2026-03-02 00:25:03.663769+00');
+INSERT INTO public.credentials VALUES (5, 'usuario05@example.com', '$2b$10$nkw0QUC8g4uV.0FNoqCV0.XLkFb07Dl4qDoqYCGuQNRnWN/6GwZJq', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:07:03.274444+00', '2026-03-02 01:35:43.542174+00');
+INSERT INTO public.credentials VALUES (6, 'usuario06@example.com', '$2b$10$nkw0QUC8g4uV.0FNoqCV0.XLkFb07Dl4qDoqYCGuQNRnWN/6GwZJq', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:09:26.963017+00', '2026-03-02 01:35:46.486284+00');
+INSERT INTO public.credentials VALUES (7, 'usuario07@example.com', '$2b$10$nkw0QUC8g4uV.0FNoqCV0.XLkFb07Dl4qDoqYCGuQNRnWN/6GwZJq', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:09:56.323272+00', '2026-03-02 01:35:49.800049+00');
+INSERT INTO public.credentials VALUES (8, 'usuario08@example.com', '$2b$10$nkw0QUC8g4uV.0FNoqCV0.XLkFb07Dl4qDoqYCGuQNRnWN/6GwZJq', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:10:04.490671+00', '2026-03-02 01:35:53.120387+00');
+INSERT INTO public.credentials VALUES (9, 'usuario09@example.com', '$2b$10$nkw0QUC8g4uV.0FNoqCV0.XLkFb07Dl4qDoqYCGuQNRnWN/6GwZJq', 'PLAYER', true, 'ACTIVE', '2026-03-02 00:11:50.961934+00', '2026-03-02 01:35:58.002674+00');
 
 --
 -- Data: join_requests
@@ -447,18 +447,18 @@ INSERT INTO public.player_teams VALUES (27, 12, 3, true, '2026-03-02 02:14:26.93
 -- Data: players
 --
 
-INSERT INTO public.players VALUES (1, 'Juan', 'Fernando', '2001-12-31', 1.74, 84.40, 27.88, 0.45, 1.64, 1.57, 1.99, 4.48, 250.00, 'PIVOT', 3, true, '2026-03-02 00:24:12.231192+00', '2026-03-02 00:24:12.231192+00');
-INSERT INTO public.players VALUES (2, 'Sergio', 'Demo', '1999-12-31', 1.79, 81.60, 25.47, 0.35, 1.46, 1.32, 1.70, 4.85, 317.00, 'FIXO', 4, true, '2026-03-02 00:25:03.657265+00', '2026-03-02 00:25:03.657265+00');
-INSERT INTO public.players VALUES (3, 'Axel', 'Cabal', '2006-12-31', 1.71, 65.20, 22.30, 0.48, 1.84, 2.12, 2.33, 4.30, 228.00, 'WINGER', 5, true, '2026-03-02 00:26:07.26311+00', '2026-03-02 00:26:07.26311+00');
-INSERT INTO public.players VALUES (4, 'Jean', 'Carlos', '2005-12-31', 1.64, 64.40, 23.94, 0.44, 1.86, 1.68, 2.03, 4.52, 236.00, 'WINGER', 6, true, '2026-03-02 00:29:53.362971+00', '2026-03-02 00:29:53.362971+00');
-INSERT INTO public.players VALUES (5, 'Jacobo', 'Salazar', '2004-12-31', 1.69, 86.50, 30.29, 0.34, 1.35, 1.38, 1.68, 4.95, 263.00, 'PIVOT', 7, true, '2026-03-02 00:30:30.183975+00', '2026-03-02 00:30:30.183975+00');
-INSERT INTO public.players VALUES (6, 'Oscar', 'Salazar', '2006-12-31', 1.74, 78.70, 25.99, 0.40, 1.67, 1.54, 1.98, 4.51, 267.00, 'FIXO', 8, true, '2026-03-02 00:31:31.522141+00', '2026-03-02 00:31:31.522141+00');
-INSERT INTO public.players VALUES (7, 'Johan', 'Mulato', '2002-12-31', 1.76, 88.90, 28.70, 0.44, 1.71, 1.59, 2.15, 4.45, 266.00, 'WINGER', 9, true, '2026-03-02 00:32:04.858358+00', '2026-03-02 00:32:04.858358+00');
-INSERT INTO public.players VALUES (8, 'Samuel', 'Padilla', '2006-12-31', 1.65, 61.60, 22.63, 0.43, 1.94, 1.90, 2.23, 4.29, 226.00, 'WINGER', 10, true, '2026-03-02 00:32:33.94249+00', '2026-03-02 00:32:33.94249+00');
-INSERT INTO public.players VALUES (9, 'Juan', 'Henao', '2006-12-31', 1.66, 65.50, 23.77, 0.49, 1.65, 1.60, 2.17, 4.32, 266.00, 'GOALKEEPER', 11, true, '2026-03-02 00:36:30.030903+00', '2026-03-02 00:36:30.030903+00');
-INSERT INTO public.players VALUES (10, 'Nicolas', 'Bermudez', '2006-12-31', 1.76, 66.60, 21.50, 0.62, 1.92, 2.13, 2.45, 4.32, 245.00, 'WINGER', 12, true, '2026-03-02 00:37:08.130738+00', '2026-03-02 00:37:08.130738+00');
-INSERT INTO public.players VALUES (11, 'Jose', 'Gimenez', '2005-12-31', 1.68, 109.30, 38.73, 0.46, 1.49, 1.73, 2.17, 4.67, 315.00, 'GOALKEEPER', 13, true, '2026-03-02 00:37:54.981139+00', '2026-03-02 00:37:54.981139+00');
-INSERT INTO public.players VALUES (12, 'Daniel', 'Cuero', '2006-12-31', 1.79, 78.60, 24.53, 0.64, 1.88, 2.06, 2.42, 4.20, 229.00, 'WINGER', 14, true, '2026-03-02 00:38:32.32662+00', '2026-03-02 00:38:32.32662+00');
+INSERT INTO public.players VALUES (1, 'P01', '', '2001-06-01', 1.74, 84.40, 27.88, 0.45, 1.64, 1.57, 1.99, 4.48, 250.00, 'PIVOT', 3, true, '2026-03-02 00:24:12.231192+00', '2026-03-02 00:24:12.231192+00');
+INSERT INTO public.players VALUES (2, 'P02', '', '1999-06-01', 1.79, 81.60, 25.47, 0.35, 1.46, 1.32, 1.70, 4.85, 317.00, 'FIXO', 4, true, '2026-03-02 00:25:03.657265+00', '2026-03-02 00:25:03.657265+00');
+INSERT INTO public.players VALUES (3, 'P03', '', '2006-06-01', 1.71, 65.20, 22.30, 0.48, 1.84, 2.12, 2.33, 4.30, 228.00, 'WINGER', 5, true, '2026-03-02 00:26:07.26311+00', '2026-03-02 00:26:07.26311+00');
+INSERT INTO public.players VALUES (4, 'P04', '', '2005-06-01', 1.64, 64.40, 23.94, 0.44, 1.86, 1.68, 2.03, 4.52, 236.00, 'WINGER', 6, true, '2026-03-02 00:29:53.362971+00', '2026-03-02 00:29:53.362971+00');
+INSERT INTO public.players VALUES (5, 'P05', '', '2004-06-01', 1.69, 86.50, 30.29, 0.34, 1.35, 1.38, 1.68, 4.95, 263.00, 'PIVOT', 7, true, '2026-03-02 00:30:30.183975+00', '2026-03-02 00:30:30.183975+00');
+INSERT INTO public.players VALUES (6, 'P06', '', '2006-06-01', 1.74, 78.70, 25.99, 0.40, 1.67, 1.54, 1.98, 4.51, 267.00, 'FIXO', 8, true, '2026-03-02 00:31:31.522141+00', '2026-03-02 00:31:31.522141+00');
+INSERT INTO public.players VALUES (7, 'P07', '', '2002-06-01', 1.76, 88.90, 28.70, 0.44, 1.71, 1.59, 2.15, 4.45, 266.00, 'WINGER', 9, true, '2026-03-02 00:32:04.858358+00', '2026-03-02 00:32:04.858358+00');
+INSERT INTO public.players VALUES (8, 'P08', '', '2006-06-01', 1.65, 61.60, 22.63, 0.43, 1.94, 1.90, 2.23, 4.29, 226.00, 'WINGER', 10, true, '2026-03-02 00:32:33.94249+00', '2026-03-02 00:32:33.94249+00');
+INSERT INTO public.players VALUES (9, 'P09', '', '2006-06-01', 1.66, 65.50, 23.77, 0.49, 1.65, 1.60, 2.17, 4.32, 266.00, 'GOALKEEPER', 11, true, '2026-03-02 00:36:30.030903+00', '2026-03-02 00:36:30.030903+00');
+INSERT INTO public.players VALUES (10, 'P10', '', '2006-06-01', 1.76, 66.60, 21.50, 0.62, 1.92, 2.13, 2.45, 4.32, 245.00, 'WINGER', 12, true, '2026-03-02 00:37:08.130738+00', '2026-03-02 00:37:08.130738+00');
+INSERT INTO public.players VALUES (11, 'P11', '', '2005-06-01', 1.68, 109.30, 38.73, 0.46, 1.49, 1.73, 2.17, 4.67, 315.00, 'GOALKEEPER', 13, true, '2026-03-02 00:37:54.981139+00', '2026-03-02 00:37:54.981139+00');
+INSERT INTO public.players VALUES (12, 'P12', '', '2006-06-01', 1.79, 78.60, 24.53, 0.64, 1.88, 2.06, 2.42, 4.20, 229.00, 'WINGER', 14, true, '2026-03-02 00:38:32.32662+00', '2026-03-02 00:38:32.32662+00');
 
 --
 -- Data: refresh_tokens (omitted for clean start - tokens are expired/session-specific)

@@ -6,6 +6,7 @@ import { usePlayerSelfAnalysis } from "@features/ai-module";
 import { TrainingRecommendationsCard } from "@features/training";
 import { PerformanceMetricsCard } from "./PerformanceMetricsCard";
 import { mapPositionToEs } from "@shared/utils";
+import { initialsAvatar } from "@shared/utils/avatarUtils";
 
 export const PlayerAIAnalysisSection = () => {
     const { profileState } = useProfile();
@@ -78,7 +79,7 @@ export const PlayerAIAnalysisSection = () => {
                         <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                             <div className="flex items-center gap-4 min-w-0">
                                 <img
-                                    src={`https://ui-avatars.com/api/?name=${encodeURIComponent(player.firstName)}+${encodeURIComponent(player.lastName)}&background=fff&color=ea580c&size=80`}
+                                    src={initialsAvatar(`${player.firstName} ${player.lastName}`, "#ffffff", "#ea580c")}
                                     alt={`${player.firstName} ${player.lastName}`}
                                     className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl ring-4 ring-white/30 shadow-lg shrink-0"
                                 />

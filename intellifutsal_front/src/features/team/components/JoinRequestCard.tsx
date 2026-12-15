@@ -1,6 +1,7 @@
 import type { JoinRequestStatus } from "@features/team/types";
 import { Badge, Button } from "@shared/ui";
 import { FaCheck, FaTimes } from "react-icons/fa";
+import { initialsAvatar } from "@shared/utils/avatarUtils";
 
 type JoinRequestCardVM = {
     id: number;
@@ -32,7 +33,7 @@ export const JoinRequestCard = ({ request, isActing = false, onApprove, onReject
                 <div className="flex items-center gap-3 min-w-0">
                     <div className="relative shrink-0">
                         <img
-                            src={`https://ui-avatars.com/api/?name=${encodeURIComponent(request.playerName)}&background=ea580c&color=fff`}
+                            src={initialsAvatar(request.playerName, "#ea580c", "#ffffff")}
                             alt={request.playerName}
                             className="w-12 h-12 rounded-xl ring-2 ring-orange-200 group-hover:ring-4 transition-all duration-300"
                         />

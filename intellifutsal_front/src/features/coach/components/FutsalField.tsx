@@ -1,7 +1,8 @@
 import { useMemo } from "react";
-import { PlayerMarker } from "./PlayerMarker";
+import { PlayerMarker, PROFILE_LEGEND, ROLE_LEGEND } from "./PlayerMarker";
 import type { PlayerFieldData } from "@features/ai-module";
 import { FutsalSvg } from "@shared/ui";
+import { canonicalRole } from "@shared/utils/positionUtils";
 
 interface FutsalFieldProps {
     players: PlayerFieldData[];
@@ -9,155 +10,56 @@ interface FutsalFieldProps {
 }
 
 const extractPositionFromDescription = (description: string): string => {
-    const upper = description.toUpperCase();
-
-    if (upper.includes("'ALA'") || upper.includes('ALA')) return 'ALA';
-    if (upper.includes("'PÍVOT'") || upper.includes('PÍVOT') || upper.includes('PIVOT')) return 'PIVOT';
-    if (upper.includes("'POSTE'") || upper.includes('POSTE') || upper.includes('FIXO')) return 'POSTE';
-    if (upper.includes("'ARQUERO'") || upper.includes('ARQUERO') || upper.includes('PORTERO') || upper.includes('GOALKEEPER')) return 'PORTERO';
-
-    return description;
+    const role = canonicalRole(description);
+    if (role === "GOALKEEPER") return "PORTERO";
+    if (role === "FIXO") return "POSTE";
+    if (role === "PIVOT") return "PIVOT";
+    if (role === "WINGER") return "ALA";
+    return "";
 };
 
-const FIELD_POSITIONS: Record<string, { x: number; y: number }> = {
-    PORTERO: { x: 10, y: 50 },
-    POSTE: { x: 30, y: 50 },
-    PIVOT: { x: 50, y: 50 },
-    ALA: { x: 45, y: 50 },
+/**
+ * Non-overlapping slots per role (percent of the court). Every athlete gets
+ * a slot of its own, so a squad of 12 always shows 12 markers.
+ */
+const ROLE_SLOTS: Record<string, Array<{ x: number; y: number }>> = {
+    PORTERO: [{ x: 8, y: 50 }, { x: 8, y: 30 }, { x: 8, y: 70 }],
+    POSTE: [{ x: 22, y: 50 }, { x: 22, y: 28 }, { x: 22, y: 72 }, { x: 28, y: 39 }, { x: 28, y: 61 }],
+    ALA: [
+        { x: 36, y: 16 }, { x: 36, y: 84 }, { x: 44, y: 28 }, { x: 44, y: 72 },
+        { x: 52, y: 16 }, { x: 52, y: 84 }, { x: 36, y: 50 }, { x: 60, y: 28 }, { x: 60, y: 72 },
+    ],
+    PIVOT: [{ x: 64, y: 50 }, { x: 72, y: 36 }, { x: 72, y: 64 }, { x: 80, y: 50 }],
+    "": [{ x: 88, y: 20 }, { x: 88, y: 40 }, { x: 88, y: 60 }, { x: 88, y: 80 }],
 };
 
-interface PlayerWithCoords extends PlayerFieldData {
-    fieldCoords: { x: number; y: number };
-}
+const fallbackSlot = (role: string, index: number) => {
+    const slots = ROLE_SLOTS[role] ?? ROLE_SLOTS[""];
+    const base = slots[index % slots.length];
+    const ring = Math.floor(index / slots.length);
+    return { x: Math.min(95, base.x + 4 * ring), y: Math.min(95, base.y + 6 * ring) };
+};
 
 export const FutsalField = ({ players, onPlayerClick }: FutsalFieldProps) => {
-    const playersWithCoords = useMemo(() => {
-        return players.map((player, index): PlayerWithCoords => {
-            if (!player.position?.clusterName) {
-                const defaultPositions = [
-                    { x: 10, y: 50 },
-                    { x: 30, y: 35 },
-                    { x: 30, y: 65 },
-                    { x: 45, y: 25 },
-                    { x: 45, y: 75 },
-                    { x: 50, y: 50 },
-                ];
-                return {
-                    ...player,
-                    fieldCoords: defaultPositions[index % defaultPositions.length] || { x: 50, y: 50 },
-                };
-            }
-
-            const positionName = extractPositionFromDescription(player.position.clusterName);
-            const basePosition = FIELD_POSITIONS[positionName];
-
-            if (!basePosition) {
-                return {
-                    ...player,
-                    fieldCoords: FIELD_POSITIONS.PIVOT,
-                };
-            }
-
-            return {
-                ...player,
-                fieldCoords: basePosition,
-            };
-        });
-    }, [players]);
-
     const positionedPlayers = useMemo(() => {
-        const grouped: Record<string, PlayerWithCoords[]> = {};
+        const byRole: Record<string, PlayerFieldData[]> = {};
+        [...players]
+            .sort((a, b) => String(a.name).localeCompare(String(b.name), "es", { numeric: true }))
+            .forEach((player) => {
+                const role = player.position?.clusterName
+                    ? extractPositionFromDescription(player.position.clusterName)
+                    : "";
+                (byRole[role] ??= []).push(player);
+            });
 
-        playersWithCoords.forEach(player => {
-            const key = `${player.fieldCoords.x}-${player.fieldCoords.y}`;
-            if (!grouped[key]) grouped[key] = [];
-            grouped[key].push(player);
+        const placed: Array<PlayerFieldData & { finalCoords: { x: number; y: number } }> = [];
+        Object.entries(byRole).forEach(([role, group]) => {
+            group.forEach((player, index) => {
+                placed.push({ ...player, finalCoords: fallbackSlot(role, index) });
+            });
         });
-
-        const distributed: Array<PlayerWithCoords & { finalCoords: { x: number; y: number } }> = [];
-
-        Object.values(grouped).forEach(groupPlayers => {
-            const firstPlayerPosition = groupPlayers[0].position?.clusterName;
-            const positionName = firstPlayerPosition
-                ? extractPositionFromDescription(firstPlayerPosition)
-                : 'PIVOT';
-
-            if (groupPlayers.length === 1) {
-                distributed.push({
-                    ...groupPlayers[0],
-                    finalCoords: groupPlayers[0].fieldCoords,
-                });
-            } else if (positionName === 'ALA') {
-                groupPlayers.forEach((player, index) => {
-                    const positions = [
-                        { x: 45, y: 25 },
-                        { x: 45, y: 75 },
-                        { x: 48, y: 40 },
-                        { x: 48, y: 60 },
-                    ];
-                    distributed.push({
-                        ...player,
-                        finalCoords: positions[index % positions.length],
-                    });
-                });
-            } else if (positionName === 'CIERRE') {
-                groupPlayers.forEach((player, index) => {
-                    const positions = [
-                        { x: 30, y: 35 },
-                        { x: 30, y: 65 },
-                        { x: 28, y: 50 },
-                    ];
-                    distributed.push({
-                        ...player,
-                        finalCoords: positions[index % positions.length],
-                    });
-                });
-            } else if (positionName === 'PIVOT') {
-                groupPlayers.forEach((player, index) => {
-                    const positions = [
-                        { x: 50, y: 50 },
-                        { x: 52, y: 40 },
-                        { x: 52, y: 60 },
-                    ];
-                    distributed.push({
-                        ...player,
-                        finalCoords: positions[index % positions.length],
-                    });
-                });
-            } else if (positionName === 'PORTERO') {
-                groupPlayers.forEach((player, index) => {
-                    const positions = [
-                        { x: 10, y: 50 },
-                        { x: 10, y: 40 },
-                        { x: 10, y: 60 },
-                    ];
-                    distributed.push({
-                        ...player,
-                        finalCoords: positions[index % positions.length],
-                    });
-                });
-            } else {
-                groupPlayers.forEach((player, index) => {
-                    const total = groupPlayers.length;
-                    const angle = (index * 360) / total;
-                    const radius = 8;
-
-                    const offsetX = radius * Math.cos((angle * Math.PI) / 180);
-                    const offsetY = radius * Math.sin((angle * Math.PI) / 180);
-
-                    distributed.push({
-                        ...player,
-                        finalCoords: {
-                            x: Math.max(5, Math.min(95, player.fieldCoords.x + offsetX)),
-                            y: Math.max(5, Math.min(95, player.fieldCoords.y + offsetY)),
-                        },
-                    });
-                });
-            }
-        });
-
-        return distributed;
-    }, [playersWithCoords]);
+        return placed;
+    }, [players]);
 
     return (
         <div className="relative w-full bg-linear-to-br from-green-600 to-green-700 rounded-2xl shadow-2xl overflow-hidden">
@@ -189,6 +91,22 @@ export const FutsalField = ({ players, onPlayerClick }: FutsalFieldProps) => {
                         />
                     ))}
                 </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 bg-white/95 text-[11px] sm:text-xs text-gray-700">
+                <span className="font-semibold">Perfil físico:</span>
+                {PROFILE_LEGEND.map((p) => (
+                    <span key={p.code} className="flex items-center gap-1">
+                        <span className={`inline-flex w-5 h-5 rounded-full ${p.bg} text-white font-bold items-center justify-center text-[10px]`}>{p.code}</span>
+                        {p.name}
+                    </span>
+                ))}
+                <span className="font-semibold ml-2">Rol sugerido:</span>
+                {ROLE_LEGEND.map((r) => (
+                    <span key={r.code} className="flex items-center gap-1">
+                        <span className="inline-flex px-1.5 h-5 rounded-full bg-white border-2 border-gray-300 font-bold items-center text-[10px]">{r.code}</span>
+                        {r.name}
+                    </span>
+                ))}
             </div>
         </div>
     );

@@ -1,5 +1,5 @@
 import type { PlayerFieldData } from "@features/ai-module";
-import { FaUser } from "react-icons/fa";
+import { canonicalRole } from "@shared/utils/positionUtils";
 
 interface PlayerMarkerProps {
     player: PlayerFieldData;
@@ -7,32 +7,34 @@ interface PlayerMarkerProps {
     onClick?: () => void;
 }
 
+// Physical profile = colour AND a letter inside the marker, so the view does
+// not rely on colour alone (cluster ids follow PhysicalCondition in the AI service).
 const CLUSTER_COLORS = {
-    0: { bg: 'bg-orange-500', border: 'border-orange-600', glow: 'shadow-orange-500/50', name: 'Explosivo' }, 
-    1: { bg: 'bg-blue-500', border: 'border-blue-600', glow: 'shadow-blue-500/50', name: 'Balanceado' },     
-    2: { bg: 'bg-green-500', border: 'border-green-600', glow: 'shadow-green-500/50', name: 'Resistente' },  
-    3: { bg: 'bg-purple-500', border: 'border-purple-600', glow: 'shadow-purple-500/50', name: 'Poderoso' }, 
-    4: { bg: 'bg-cyan-500', border: 'border-cyan-600', glow: 'shadow-cyan-500/50', name: 'Ágil' },          
+    0: { bg: 'bg-orange-500', border: 'border-orange-600', glow: 'shadow-orange-500/50', name: 'Explosivo', code: 'E' },
+    1: { bg: 'bg-blue-500', border: 'border-blue-600', glow: 'shadow-blue-500/50', name: 'Balanceado', code: 'B' },
+    2: { bg: 'bg-green-500', border: 'border-green-600', glow: 'shadow-green-500/50', name: 'Resistente', code: 'R' },
+    3: { bg: 'bg-purple-500', border: 'border-purple-600', glow: 'shadow-purple-500/50', name: 'Poderoso', code: 'P' },
+    4: { bg: 'bg-cyan-500', border: 'border-cyan-600', glow: 'shadow-cyan-500/50', name: 'Ágil', code: 'Á' },
 } as const;
 
-const getShortPositionName = (description: string): string => {
-    const upper = description.toUpperCase();
-    
-    if (upper.includes("'ALA'") || upper.includes('ALA')) return 'Ala';
-    if (upper.includes("'PÍVOT'") || upper.includes('PÍVOT') || upper.includes('PIVOT')) return 'Pívot';
-    if (upper.includes("'POSTE'") || upper.includes('POSTE') || upper.includes('FIXO')) return 'Poste';
-    if (upper.includes("'ARQUERO'") || upper.includes('ARQUERO') || upper.includes('PORTERO') || upper.includes('GOALKEEPER')) return 'Portero';
-    
-    return description;
+const ROLE_SHORT: Record<string, { code: string; name: string }> = {
+    GOALKEEPER: { code: 'POR', name: 'Portero' },
+    FIXO: { code: 'CIE', name: 'Cierre (poste)' },
+    WINGER: { code: 'ALA', name: 'Ala' },
+    PIVOT: { code: 'PIV', name: 'Pívot' },
 };
+
+export const PROFILE_LEGEND = Object.values(CLUSTER_COLORS).map(({ code, name, bg }) => ({ code, name, bg }));
+export const ROLE_LEGEND = Object.values(ROLE_SHORT);
+
+const getRole = (description: string) => ROLE_SHORT[canonicalRole(description)] ?? { code: '?', name: description };
 
 export const PlayerMarker = ({ player, position, onClick }: PlayerMarkerProps) => {
     const physicalCluster = player.physical?.clusterId ?? 0;
     const colors = CLUSTER_COLORS[physicalCluster as keyof typeof CLUSTER_COLORS] || CLUSTER_COLORS[0];
 
-    const displayPosition = player.position?.clusterName
-        ? getShortPositionName(player.position.clusterName)
-        : 'Sin posición';
+    const role = player.position?.clusterName ? getRole(player.position.clusterName) : null;
+    const displayPosition = role ? role.name : 'Sin posición';
 
     if (player.loading) {
         return (
@@ -57,17 +59,24 @@ export const PlayerMarker = ({ player, position, onClick }: PlayerMarkerProps) =
                 flex items-center justify-center shadow-lg ${colors.glow}
                 transition-all duration-300 group-hover:shadow-2xl
             `}>
-                <FaUser className="text-white text-base sm:text-lg" />
+                <span className="text-white font-extrabold text-base sm:text-lg leading-none">
+                    {player.physical ? colors.code : ''}
+                </span>
             </div>
 
             {/* Position badge */}
-            {player.position && (
-                <div className="absolute -top-1 -right-1 w-5 h-5 sm:w-6 sm:h-6 bg-white rounded-full border-2 border-gray-300 flex items-center justify-center shadow-md">
+            {role && (
+                <div className="absolute -top-2 -right-4 h-5 sm:h-6 px-1.5 bg-white rounded-full border-2 border-gray-300 flex items-center justify-center shadow-md">
                     <span className="text-[9px] sm:text-[10px] font-bold text-gray-700">
-                        {displayPosition.charAt(0)}
+                        {role.code}
                     </span>
                 </div>
             )}
+
+            {/* Athlete label, readable without hovering */}
+            <div className="absolute left-1/2 -translate-x-1/2 top-full mt-1 max-w-[96px] truncate rounded-md bg-black/55 px-1.5 text-[10px] sm:text-[11px] font-semibold text-white">
+                {player.name}
+            </div>
 
             {/* Tooltip */}
             <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10 whitespace-nowrap">

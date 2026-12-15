@@ -1,0 +1,93 @@
+n=12, p=10
+
+====================================================================== 
+1. PCA STABILITY
+======================================================================
+Parallel analysis (observed eigenvalue vs. 95th pct. random):
+   PC1:  6.553 vs  3.704  -> retain
+   PC2:  1.819 vs  2.702  -> drop
+   PC3:  1.441 vs  2.087  -> drop
+   PC4:  0.352 vs  1.601  -> drop
+PC1 share: 60.1%  bootstrap 95% CI [50.7, 74.6]%
+Tucker congruence of PC1: median 0.987, 5th pct 0.950, P(phi>=0.95) = 0.950
+LOO PC1 share: min 58.1% (without P02), max 66.0%; LOO congruence min 0.988
+PC1 loadings with bootstrap 95% CI:
+   Age    -0.282  [-0.361, -0.149]
+   Mass   -0.283  [-0.365, -0.173]
+   Height -0.028  [-0.287, +0.253]
+   BMI    -0.278  [-0.383, -0.146]
+   VJ     +0.319  [+0.195, +0.384]
+   RUJ    +0.383  [+0.336, +0.413]
+   LUJ    +0.364  [+0.304, +0.388]
+   BJ     +0.358  [+0.282, +0.387]
+   T30    -0.377  [-0.413, -0.331]
+   T1000  -0.332  [-0.383, -0.247]
+
+====================================================================== 
+2. CLUSTER STABILITY (Ward, k=5)
+======================================================================
+Base partition: {'C0': ['P02', 'P05'], 'C1': ['P03', 'P04', 'P08', 'P09'], 'C2': ['P10', 'P12'], 'C3': ['P11'], 'C4': ['P01', 'P06', 'P07']}
+Bootstrap mean Jaccard per cluster (>=0.75 stable, 0.6-0.75 pattern, <0.5 dissolved):
+   C0 (n=2): 0.840
+   C1 (n=4): 0.780
+   C2 (n=2): 0.889
+   C3 (n=1): 1.000
+   C4 (n=3): 0.884
+Bootstrap ARI with base partition: median 0.679, IQR [0.447, 1.000]
+LOO ARI with base partition: mean 0.891, min 0.652 (without P03); identical partition in 7/12
+Measurement noise x0.5: ARI median 1.000, P(ARI=1) 0.61, P(ARI>=0.8) 0.61
+Measurement noise x1.0: ARI median 0.717, P(ARI=1) 0.40, P(ARI>=0.8) 0.41
+Measurement noise x2.0: ARI median 0.673, P(ARI=1) 0.13, P(ARI>=0.8) 0.15
+Agreement of alternative algorithms with Ward k=5 (ARI):
+   Average linkage        0.494
+   Complete linkage       1.000
+   K-Means (n_init=50)    0.717
+
+====================================================================== 
+3. COLLINEARITY
+======================================================================
+Correlations |r| >= 0.8:
+   Mass-BMI: +0.94
+   VJ-LUJ: +0.82
+   VJ-BJ: +0.88
+   RUJ-LUJ: +0.81
+   RUJ-T30: -0.88
+   LUJ-BJ: +0.93
+   BJ-T30: -0.89
+VIF: {'Age': np.float64(6.3), 'Mass': np.float64(14402.3), 'Height': np.float64(1600.3), 'BMI': np.float64(13907.8), 'VJ': np.float64(15.8), 'RUJ': np.float64(11.8), 'LUJ': np.float64(54.4), 'BJ': np.float64(83.9), 'T30': np.float64(26.6), 'T1000': np.float64(12.0)}
+Condition number of correlation matrix: 180059
+(Kaiser criterion retains 3 components)
+feature set                        ARI vs base ARI vs role  max ARI role k2-6
+F1 all 10 (baseline)                     1.000       0.087              0.241
+F2 drop BMI                              1.000       0.087              0.241
+F3 drop BMI and Height                   0.345       0.261              0.261
+F4 jumps -> 1 composite                  0.797       0.122              0.353
+F5 drop BMI, jumps->comp.                0.891       0.087              0.241
+F6 drop Age                              0.717       0.113              0.241
+F7 PCA scores (Kaiser, whitened)         0.797       0.122              0.353
+
+====================================================================== 
+4. PERMUTATION TEST: ARI(cluster, coach role)
+======================================================================
+   k=2: ARI=0.2414  null 95th pct 0.2414  p=0.079
+   k=3: ARI=0.0000  null 95th pct 0.2857  p=0.573
+   k=4: ARI=0.1060  null 95th pct 0.1837  p=0.241
+   k=5: ARI=0.0870  null 95th pct 0.1739  p=0.305
+   k=6: ARI=0.1129  null 95th pct 0.2016  p=0.257
+
+====================================================================== 
+5. NEAREST CENTROID vs RANDOM FOREST (LOO)
+======================================================================
+Conditioning group, LOO (n=11, singleton excluded): nearest centroid 10/11, RF+augmentation(sigma=0.4) 10/11
+Conditioning group, resubstitution: nearest centroid reproduces Ward k=5 on 12/12 athletes (ARI 1.000)
+Role from physique: majority-class baseline 6/12; nearest role centroid resubstitution 10/12, LOO 5/12
+
+====================================================================== 
+6. DEPLOYED ARTIFACTS ON THE REAL SQUAD
+======================================================================
+position: RF n_estimators=100, max_depth=None, max_features=sqrt, min_samples_leaf=1, classes=[np.int64(0), np.int64(1), np.int64(2), np.int64(3)], training rows=5421, scaler fitted on 9036 rows
+   importances: {'Age': np.float64(0.197), 'Mass': np.float64(0.327), 'Height': np.float64(0.001), 'BMI': np.float64(0.237), 'VJ': np.float64(0.002), 'RUJ': np.float64(0.002), 'LUJ': np.float64(0.008), 'BJ': np.float64(0.004), 'T30': np.float64(0.008), 'T1000': np.float64(0.216)}
+condition: RF n_estimators=100, max_depth=None, max_features=sqrt, min_samples_leaf=1, classes=[np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4)], training rows=621, scaler fitted on 12 rows
+   importances: {'Age': np.float64(0.021), 'Mass': np.float64(0.152), 'Height': np.float64(0.154), 'BMI': np.float64(0.077), 'VJ': np.float64(0.165), 'RUJ': np.float64(0.079), 'LUJ': np.float64(0.098), 'BJ': np.float64(0.101), 'T30': np.float64(0.106), 'T1000': np.float64(0.047)}
+Condition model vs Ward k=5: ARI = 1.000; mapping: {'C0': 'Resistant', 'C1': 'Agile', 'C2': 'Explosive', 'C3': 'Powerful', 'C4': 'Balanced'}
+Position model vs coach: 9/12; disagreements: [('P06', 'FIXO', np.str_('WINGER')), ('P07', 'WINGER', np.str_('PIVOT')), ('P09', 'GOALKEEPER', np.str_('WINGER'))]

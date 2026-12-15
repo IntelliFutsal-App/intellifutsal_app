@@ -1,5 +1,6 @@
 import { FaArrowRight, FaBrain, FaCheck, FaRunning, FaTrophy } from "react-icons/fa";
 import { Badge, InfoTile } from "@shared/ui";
+import { canonicalRole } from "@shared/utils/positionUtils";
 
 interface PositionComparisonCardProps {
     currentPosition: string;
@@ -7,7 +8,8 @@ interface PositionComparisonCardProps {
 }
 
 export const PositionComparisonCard = ({ currentPosition, aiPosition }: PositionComparisonCardProps) => {
-    const isMatch = currentPosition === aiPosition;
+    const currentRole = canonicalRole(currentPosition);
+    const isMatch = currentPosition === aiPosition || (currentRole !== "" && currentRole === canonicalRole(aiPosition));
 
     return (
         <div className="bg-white rounded-2xl p-5 sm:p-6 border border-gray-100 shadow-xl group overflow-hidden relative">

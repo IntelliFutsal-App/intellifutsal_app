@@ -1,14 +1,15 @@
 import { Request, Response } from "express";
-import { AiApiService } from '../../application/services/implementation/ai-api.service';
+import { IAiApiService } from '../../application/services/ai-api.service.interface';
+import { buildProfilingService } from '../../composition/profiling.composition';
 import { ErrorHandler } from '../middlewares';
 import { HttpStatus } from '../../core/utilities/status.utility';
 
 
 export class AiApiController {
-    private readonly aiApiService: AiApiService;
+    private readonly aiApiService: IAiApiService;
 
     constructor() {
-        this.aiApiService = new AiApiService();
+        this.aiApiService = buildProfilingService();
     }
 
     public predictPosition = async (req: Request, res: Response) => {

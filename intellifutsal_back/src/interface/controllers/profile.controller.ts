@@ -1,4 +1,4 @@
-import { AuthRequest } from '../../domain/interfaces';
+import { AuthRequest } from '../middlewares/auth-request.interface';
 import { ErrorHandler } from '../middlewares';
 import { ProfileService } from '../../application/services/implementation/profile.service';
 import { HttpStatus } from '../../core/utilities/status.utility';

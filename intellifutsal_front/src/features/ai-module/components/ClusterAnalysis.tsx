@@ -1,6 +1,8 @@
 import { useMemo } from "react";
 import { FaDumbbell, FaMapMarkerAlt, FaUsers } from "react-icons/fa";
 import { DonutChart } from "@shared/ui";
+import { canonicalRole } from "@shared/utils/positionUtils";
+import { PROFILE_STYLES, ROLE_STYLES } from "@shared/utils/profileStyles";
 import type { PlayerFieldData } from "../hooks";
 
 interface ClusterAnalysisProps {
@@ -25,12 +27,20 @@ export const ClusterAnalysis = ({ players: playersData }: ClusterAnalysisProps) 
             }
         });
 
-        return Object.entries(distribution).map(([name, data]) => ({
-            key: name,
-            count: data.count,
-            description: data.description,
-            clusterId: data.clusterId,
-        }));
+        return Object.entries(distribution)
+            .sort(([, a], [, b]) => a.clusterId - b.clusterId)
+            .map(([name, data]) => {
+                const style = PROFILE_STYLES[data.clusterId];
+                return {
+                    key: name,
+                    count: data.count,
+                    description: data.description,
+                    clusterId: data.clusterId,
+                    label: style ? `${style.code} · ${name}` : name,
+                    code: style?.code,
+                    color: style?.hex,
+                };
+            });
     }, [playersData]);
 
     const positionClusterData = useMemo(() => {
@@ -43,10 +53,20 @@ export const ClusterAnalysis = ({ players: playersData }: ClusterAnalysisProps) 
             }
         });
 
-        return Object.entries(distribution).map(([name, count]) => ({
-            key: name,
-            count: count,
-        }));
+        const order = ["GOALKEEPER", "FIXO", "WINGER", "PIVOT"];
+        return Object.entries(distribution)
+            .map(([name, count]) => ({ name, count, role: canonicalRole(name) }))
+            .sort((a, b) => order.indexOf(a.role) - order.indexOf(b.role))
+            .map(({ name, count, role }) => {
+                const style = ROLE_STYLES[role];
+                return {
+                    key: name,
+                    count,
+                    label: style ? `${style.code} · ${style.name}` : name,
+                    code: style?.code,
+                    color: style?.hex,
+                };
+            });
     }, [playersData]);
 
     const physicalClusterDetails = useMemo(() => {

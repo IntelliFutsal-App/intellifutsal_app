@@ -33,6 +33,24 @@ type ChartRow = {
     name: string;
     value: number;
     color: string;
+    code?: string;
+};
+
+const RADIAN = Math.PI / 180;
+
+// Count (and optional short code) printed on each slice, so the chart can be
+// read without relying on colour alone.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const renderSliceLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, payload, value }: any) => {
+    const r = innerRadius + (outerRadius - innerRadius) / 2;
+    const x = cx + r * Math.cos(-midAngle * RADIAN);
+    const y = cy + r * Math.sin(-midAngle * RADIAN);
+    const code = (payload as ChartRow | undefined)?.code;
+    return (
+        <text x={x} y={y} fill="#ffffff" textAnchor="middle" dominantBaseline="central" fontSize={code ? 10 : 13} fontWeight={700}>
+            {code ? `${code} ${value}` : value}
+        </text>
+    );
 };
 
 const normalizeKey = (raw: string): string => {
@@ -97,27 +115,33 @@ export const DonutChart = ({ data, title, colorMap, labelMap = DEFAULT_LABEL_MAP
     const formattedData: ChartRow[] = data.map((item, index) => {
         const raw = String((item as unknown as { key?: string; status?: string }).key ?? (item as unknown as { status?: string }).status ?? "unknown");
         const key = normalizeKey(raw);
-        const name = labelMap[key] ?? prettifyFallback(key);
-        const color = (colorMap && (colorMap[raw] ?? colorMap[key])) || DEFAULT_COLORS[index % DEFAULT_COLORS.length];
+        const row = item as unknown as { label?: string; color?: string; code?: string };
+        const name = row.label ?? labelMap[key] ?? prettifyFallback(key);
+        const color = row.color || (colorMap && (colorMap[raw] ?? colorMap[key])) || DEFAULT_COLORS[index % DEFAULT_COLORS.length];
 
-        return { key, name, value: item.count, color };
+        return { key, name, value: item.count, color, code: row.code };
     });
+
+    const legendHeight = Math.max(80, formattedData.length * 26);
 
     return (
         <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-5 sm:p-6 border border-gray-100 shadow-xl">
             <h3 className="text-lg font-bold text-gray-800 mb-4">{title}</h3>
 
-            <ResponsiveContainer width="100%" height={300}>
+            <ResponsiveContainer width="100%" height={220 + legendHeight}>
                 <PieChart>
                     <Pie
                         data={formattedData}
                         cx="50%"
                         cy="50%"
-                        innerRadius={60}
-                        outerRadius={90}
+                        innerRadius={56}
+                        outerRadius={98}
                         paddingAngle={2}
                         dataKey="value"
                         nameKey="name"
+                        label={renderSliceLabel}
+                        labelLine={false}
+                        isAnimationActive={false}
                     >
                         {formattedData.map((entry, index) => (
                             <Cell key={`cell-${entry.key}-${index}`} fill={entry.color} />
@@ -128,8 +152,11 @@ export const DonutChart = ({ data, title, colorMap, labelMap = DEFAULT_LABEL_MAP
 
                     <Legend
                         verticalAlign="bottom"
-                        height={80}
+                        height={legendHeight}
                         iconType="circle"
+                        // keep the legend in data order (recharts sorts by name by default)
+                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                        itemSorter={(item: any) => formattedData.findIndex((r) => r.name === String(item?.value))}
                         formatter={(value: string | number, entry) => {
                             const payload = entry?.payload as ChartRow | undefined;
                             const v = payload?.value ?? 0;

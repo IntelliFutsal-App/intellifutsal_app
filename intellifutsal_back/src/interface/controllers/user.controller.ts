@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import { HttpStatus } from '../../core/utilities/status.utility';
 import { UserService } from '../../application/services/implementation/user.service';
 import { ErrorHandler } from '../middlewares/error-handler.middleware';
-import { AuthRequest } from '../../domain/interfaces';
+import { AuthRequest } from '../middlewares/auth-request.interface';
 
 
 export class UserController {

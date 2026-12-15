@@ -1,5 +1,5 @@
 import { NextFunction, Response } from "express";
-import { AuthRequest } from '../../domain/interfaces';
+import { AuthRequest } from './auth-request.interface';
 import { ForbiddenException, UnauthorizedException } from "../../domain/exceptions";
 import { OnboardingStatus, Role } from '../../domain/interfaces';
 import { COACH_PENDING_APPROVAL, UNAUTHORIZED_RESOURCE_ACCESS } from '../../core/utilities/messages.utility';

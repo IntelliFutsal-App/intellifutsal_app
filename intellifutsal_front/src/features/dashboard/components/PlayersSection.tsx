@@ -9,6 +9,7 @@ import { usePlayersSection } from "../hooks";
 import { PlayerAiAnalysisModal, TeamAiAnalysisModal } from "@features/ai-module";
 import { DetailedPlayerCard, usePlayerManagement } from "@features/coach";
 import { useTeamOperations } from "@features/training";
+import { initialsAvatar } from "@shared/utils/avatarUtils";
 
 export const PlayersSection = () => {
     const { activeTeamId, activeTeam } = useActiveTeam();
@@ -249,7 +250,7 @@ export const PlayersSection = () => {
                                                         <td className="px-6 py-4 whitespace-nowrap">
                                                             <div className="flex items-center gap-3">
                                                                 <img
-                                                                    src={`https://ui-avatars.com/api/?name=${encodeURIComponent(fullName)}&background=ea580c&color=fff&size=40`}
+                                                                    src={initialsAvatar(fullName, "#ea580c", "#ffffff")}
                                                                     alt={fullName}
                                                                     className="w-10 h-10 rounded-lg ring-2 ring-orange-200 object-cover"
                                                                 />

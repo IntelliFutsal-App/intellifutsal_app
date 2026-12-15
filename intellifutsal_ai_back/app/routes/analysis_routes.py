@@ -4,6 +4,7 @@ from app.domain import (
     FEATURES, POSITIONS_CATEGORIES, PHYSICAL_CONDITIONS_CATEGORIES, 
     PHYSICAL_CONDITION_CHARACTERISTICS, POSITION_PHYSICAL_RECOMMENDATIONS
 )
+from app.domain.roles import InvalidRoleError, resolve_prescription_role, role_report
 
 
 analysis_prediction_bp = Blueprint("analysis_prediction", __name__)
@@ -110,16 +111,23 @@ def api_analyze():
         
         position_id = positions_predictor_instance.model.predict(user_features)
         physical_id = physical_conditions_predictor_instance.model.predict(user_features)
-        
+        try:
+            role_id, role_source = resolve_prescription_role(data.get("position"), position_id)
+        except InvalidRoleError as error:
+            return jsonify({"error": str(error)}), 400
+
+        # Position-specific prescriptions follow the coach-assigned role when it is known.
         analysis_result = openai_service.analyze_player_profile(
             user_features, 
-            position_id,
+            role_id,
             physical_id,
             FEATURES
         )
         
+        analysis_result["positionCategory"] = int(position_id)
         analysis_result["positionName"] = POSITIONS_CATEGORIES.get(position_id, f"Perfil desconocido ({position_id})")
         analysis_result["physicalName"] = PHYSICAL_CONDITIONS_CATEGORIES.get(physical_id, f"Perfil desconocido ({physical_id})")
+        analysis_result.update(role_report(role_id, role_source, position_id))
         
         return jsonify(analysis_result)
         
@@ -431,17 +439,22 @@ def api_full_recommendations():
         
         position_id = positions_predictor_instance.model.predict(user_features)
         physical_id = physical_conditions_predictor_instance.model.predict(user_features)
+        try:
+            role_id, role_source = resolve_prescription_role(data.get("position"), position_id)
+        except InvalidRoleError as error:
+            return jsonify({"error": str(error)}), 400
         
         position_name = POSITIONS_CATEGORIES.get(position_id, f"Perfil desconocido ({position_id})")
         physical_name = PHYSICAL_CONDITIONS_CATEGORIES.get(physical_id, f"Perfil desconocido ({physical_id})")
         
         condition_characteristics = PHYSICAL_CONDITION_CHARACTERISTICS.get(physical_id, {})
         
-        specific_recommendations = []
-        if position_id in POSITION_PHYSICAL_RECOMMENDATIONS and physical_id in POSITION_PHYSICAL_RECOMMENDATIONS[position_id]:
-            specific_recommendations = POSITION_PHYSICAL_RECOMMENDATIONS[position_id][physical_id]
+        # Position-specific prescriptions follow the coach-assigned role when it is known;
+        # the physique-based estimate ("position") is reported as a divergence indicator.
+        specific_recommendations = POSITION_PHYSICAL_RECOMMENDATIONS.get(role_id, {}).get(physical_id, [])
         
         return jsonify({
+            **role_report(role_id, role_source, position_id),
             "success": True,
             "position": {
                 "clusterId": int(position_id),

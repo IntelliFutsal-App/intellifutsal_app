@@ -2,7 +2,7 @@ import logging
 from flask import Flask
 from flasgger import Swagger
 from app.routes import init_analysis_bp, init_main_bp, init_physical_bp, init_position_bp
-from app.infrastructure import PickleModelLoader, SklearnModelAdapter, ModelLoadError
+from app.infrastructure import load_model_adapter, ModelLoadError
 from app.services import OpenAIService, PlayerProfilePredictor
 from app.core import Config, ConfigError, register_error_handlers
 
@@ -92,13 +92,12 @@ def create_app(config_object=Config, testing=False) -> Flask:
     try:
         app.logger.info("Loading models...")
         
-        raw_positions_model = PickleModelLoader.load_model(Config.POSITIONS_MODEL_PATH)
-        raw_positions_scaler = PickleModelLoader.load_model(Config.POSITIONS_SCALER_PATH)
-        positions_model_adapter = SklearnModelAdapter(raw_positions_model, raw_positions_scaler)
-        
-        raw_physical_conditions_model = PickleModelLoader.load_model(Config.PHYSICAL_CONDITIONS_MODEL_PATH)
-        raw_physical_conditions_scaler = PickleModelLoader.load_model(Config.PHYSICAL_CONDITIONS_SCALER_PATH)
-        physical_conditions_model_adapter = SklearnModelAdapter(raw_physical_conditions_model, raw_physical_conditions_scaler)
+        # The adapter is chosen from the artifact type; routes and services
+        # depend only on the ModelInterface port.
+        positions_model_adapter = load_model_adapter(
+            config_object.POSITIONS_MODEL_PATH, config_object.POSITIONS_SCALER_PATH)
+        physical_conditions_model_adapter = load_model_adapter(
+            config_object.PHYSICAL_CONDITIONS_MODEL_PATH, config_object.PHYSICAL_CONDITIONS_SCALER_PATH)
         
         positions_predictor = PlayerProfilePredictor(positions_model_adapter)
         physical_conditions_predictor = PlayerProfilePredictor(physical_conditions_model_adapter)

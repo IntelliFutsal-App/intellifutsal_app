@@ -1,0 +1,198 @@
+{
+  "kind": "nearest_centroid",
+  "task": "physical_condition",
+  "features": [
+    "age",
+    "weight",
+    "height",
+    "bmi",
+    "highJump",
+    "rightUnipodalJump",
+    "leftUnipodalJump",
+    "bipodalJump",
+    "thirtyMetersTime",
+    "thousandMetersTime"
+  ],
+  "scaler": {
+    "mean": [
+      20.666666666666668,
+      77.60833333333333,
+      1.7175,
+      26.309932446666664,
+      0.46166666666666667,
+      1.700833333333333,
+      1.718333333333333,
+      2.108333333333333,
+      4.488333333333334,
+      259.0
+    ],
+    "scale": [
+      2.285218200133681,
+      13.31555846452646,
+      0.05101061980934301,
+      4.536476173320618,
+      0.08716204576661922,
+      0.1859416724555191,
+      0.26450687871752765,
+      0.23698921681985638,
+      0.2225920533671905,
+      29.487285395573462
+    ]
+  },
+  "classes": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "centroids": [
+    [
+      -0.7293249574894733,
+      -0.37612641983254974,
+      1.1272162583970093,
+      -0.7261449792329484,
+      1.9312687288691495,
+      1.0711244232478951,
+      1.424033539289982,
+      1.378403081162033,
+      -1.0257928343770322,
+      -0.7460842768287708
+    ],
+    [
+      0.5834599659915778,
+      0.4800149151606745,
+      0.5717763629550042,
+      0.26752732891463177,
+      -0.36330797869815673,
+      -0.14789584086686244,
+      -0.5733940357318053,
+      -0.2883394200389948,
+      -0.03743769468529623,
+      0.06782584334807007
+    ],
+    [
+      1.2398524277321032,
+      0.48376992101590743,
+      0.441084622851003,
+      0.3453737357968929,
+      -1.338503079414262,
+      -1.591000712355656,
+      -1.3925283724915292,
+      -1.765199864141171,
+      1.849422117453472,
+      1.051300571895086
+    ],
+    [
+      -0.29172998299578967,
+      2.3800478779087926,
+      -0.735141038085008,
+      2.7369204882751696,
+      -0.019121472563060692,
+      -1.133868113312622,
+      0.044107233517832294,
+      0.26020874491324186,
+      0.8161417441393842,
+      1.899123613745962
+    ],
+    [
+      -0.6199262138660524,
+      -1.008844906439383,
+      -1.0291974533190107,
+      -0.6944899970367372,
+      -0.019121472563061015,
+      0.6543270535321881,
+      0.4032661350201728,
+      0.3446007702905092,
+      -0.5877718065591049,
+      -0.6782584334807007
+    ]
+  ],
+  "metadata": {
+    "fitted_on": "2026-12-15",
+    "source": "USBFutsal.csv",
+    "n_athletes": 12,
+    "standardization": "z-score with the squad mean and population standard deviation",
+    "synthetic_data": "none",
+    "grouping": "Ward agglomerative clustering, Euclidean distance, k=5",
+    "naming": "Hungarian matching to reference_profiles.json",
+    "naming_cost": 0.0,
+    "group_profiles": {
+      "EXPLOSIVE": {
+        "n": 2,
+        "mean_raw": {
+          "age": 19.0,
+          "weight": 72.6,
+          "height": 1.775,
+          "bmi": 23.016,
+          "highJump": 0.63,
+          "rightUnipodalJump": 1.9,
+          "leftUnipodalJump": 2.095,
+          "bipodalJump": 2.435,
+          "thirtyMetersTime": 4.26,
+          "thousandMetersTime": 237.0
+        }
+      },
+      "BALANCED": {
+        "n": 3,
+        "mean_raw": {
+          "age": 22.0,
+          "weight": 84.0,
+          "height": 1.747,
+          "bmi": 27.524,
+          "highJump": 0.43,
+          "rightUnipodalJump": 1.673,
+          "leftUnipodalJump": 1.567,
+          "bipodalJump": 2.04,
+          "thirtyMetersTime": 4.48,
+          "thousandMetersTime": 261.0
+        }
+      },
+      "RESISTANT": {
+        "n": 2,
+        "mean_raw": {
+          "age": 23.5,
+          "weight": 84.05,
+          "height": 1.74,
+          "bmi": 27.877,
+          "highJump": 0.345,
+          "rightUnipodalJump": 1.405,
+          "leftUnipodalJump": 1.35,
+          "bipodalJump": 1.69,
+          "thirtyMetersTime": 4.9,
+          "thousandMetersTime": 290.0
+        }
+      },
+      "POWERFUL": {
+        "n": 1,
+        "mean_raw": {
+          "age": 20.0,
+          "weight": 109.3,
+          "height": 1.68,
+          "bmi": 38.726,
+          "highJump": 0.46,
+          "rightUnipodalJump": 1.49,
+          "leftUnipodalJump": 1.73,
+          "bipodalJump": 2.17,
+          "thirtyMetersTime": 4.67,
+          "thousandMetersTime": 315.0
+        }
+      },
+      "AGILE": {
+        "n": 4,
+        "mean_raw": {
+          "age": 19.25,
+          "weight": 64.175,
+          "height": 1.665,
+          "bmi": 23.159,
+          "highJump": 0.46,
+          "rightUnipodalJump": 1.823,
+          "leftUnipodalJump": 1.825,
+          "bipodalJump": 2.19,
+          "thirtyMetersTime": 4.357,
+          "thousandMetersTime": 239.0
+        }
+      }
+    }
+  }
+}

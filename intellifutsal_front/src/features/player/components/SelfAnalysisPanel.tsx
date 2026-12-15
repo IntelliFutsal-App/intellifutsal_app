@@ -126,7 +126,7 @@ export const SelfAnalysisPanel = ({ analysis, onReanalyze }: SelfAnalysisPanelPr
                                             { label: "Altura", value: `${physical.features.height} cm` },
                                             { label: "Peso", value: `${physical.features.weight} kg` },
                                             { label: "IMC", value: physical.features.bmi.toFixed(1) },
-                                            { label: "Salto Alto", value: `${physical.features.highJump} cm` },
+                                            { label: "Salto Alto", value: `${physical.features.highJump} m` },
                                             { label: "Salto Bipodal", value: `${physical.features.bipodalJump} cm` },
                                             { label: "30m", value: `${physical.features.thirtyMetersTime.toFixed(2)}s` },
                                             { label: "1000m", value: `${physical.features.thousandMetersTime.toFixed(0)}s` },

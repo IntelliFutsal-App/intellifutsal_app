@@ -1,6 +1,6 @@
 import { UnauthorizedException } from "../../domain/exceptions";
 import { ForbiddenException } from "../../domain/exceptions/forbidden.exception";
-import { AuthRequest } from '../../domain/interfaces';
+import { AuthRequest } from './auth-request.interface';
 import { USER_NOT_AUTHENTICATED, USER_WITHOUT_PERMISSION } from '../../core/utilities/messages.utility';
 import { NextFunction, Response } from "express";
 

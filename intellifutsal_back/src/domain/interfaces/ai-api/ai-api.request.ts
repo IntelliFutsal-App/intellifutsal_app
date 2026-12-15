@@ -9,4 +9,6 @@ export class AiApiRequest {
     bipodalJump!: number;
     thirtyMetersTime!: number;
     thousandMetersTime!: number;
+    /** Role assigned by the coaching staff; keys the position-specific prescriptions. */
+    position?: string;
 }   

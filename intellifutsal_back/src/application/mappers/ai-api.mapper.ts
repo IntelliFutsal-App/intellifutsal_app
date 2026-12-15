@@ -16,6 +16,9 @@ export class AiApiMapper {
         if (playerResponse.bipodalJump) aiApiRequest.bipodalJump = playerResponse.bipodalJump;
         if (playerResponse.thirtyMetersTime) aiApiRequest.thirtyMetersTime = playerResponse.thirtyMetersTime;
         if (playerResponse.thousandMetersTime) aiApiRequest.thousandMetersTime = playerResponse.thousandMetersTime;
+        // The coach-assigned role keys the position-specific prescriptions; the
+        // physique-based estimate returned by the service is only a divergence flag.
+        if (playerResponse.position) aiApiRequest.position = playerResponse.position;
 
         return aiApiRequest;
     }

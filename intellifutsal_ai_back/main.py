@@ -16,8 +16,8 @@ try:
         for path_name in ["POSITIONS_MODEL_PATH", "PHYSICAL_CONDITIONS_MODEL_PATH",
                         "POSITIONS_SCALER_PATH", "PHYSICAL_CONDITIONS_SCALER_PATH"]:
             path = getattr(Config, path_name)
-            
-            if not os.path.exists(path):
+
+            if path and not os.path.exists(path):
                 logger.error(f"File not found: {path_name}={path}")
                 raise FileNotFoundError(f"Archivo requerido no encontrado: {path}")
         

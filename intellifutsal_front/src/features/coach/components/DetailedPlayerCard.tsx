@@ -5,6 +5,7 @@ import { PlayerAiAnalysisModal } from "@features/ai-module";
 import { EditPlayerModal, type PlayerResponse } from "@features/player";
 import { usePlayerManagement } from "../hooks";
 import { mapPositionToEs } from "@shared/utils";
+import { initialsAvatar } from "@shared/utils/avatarUtils";
 
 interface DetailedPlayerCardProps {
     player: PlayerResponse;
@@ -34,7 +35,7 @@ export const DetailedPlayerCard = ({ player, onPlayerUpdated }: DetailedPlayerCa
                     <div className="relative flex items-center gap-4 min-w-0">
                         <div className="relative shrink-0">
                             <img
-                                src={`https://ui-avatars.com/api/?name=${encodeURIComponent(fullName)}&background=ea580c&color=fff`}
+                                src={initialsAvatar(fullName, "#ea580c", "#ffffff")}
                                 alt={fullName}
                                 className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl ring-4 ring-white/30 shadow-lg"
                             />

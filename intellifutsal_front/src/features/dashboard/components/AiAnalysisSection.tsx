@@ -7,6 +7,7 @@ import { PhysicalProfileCard, PositionComparisonCard, useTeamPlayers } from "@fe
 import { TrainingRecommendationsCard } from "@features/training";
 import { PerformanceMetricsCard } from "./PerformanceMetricsCard";
 import { mapPositionToEs } from "@shared/utils";
+import { initialsAvatar } from "@shared/utils/avatarUtils";
 
 export const AIAnalysisSection = () => {
     const { activeTeamId } = useProfile();
@@ -119,7 +120,7 @@ export const AIAnalysisSection = () => {
                         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                             <div className="flex items-center gap-4 min-w-0">
                                 <img
-                                    src={`https://ui-avatars.com/api/?name=${encodeURIComponent(selectedPlayer.firstName)}+${encodeURIComponent(selectedPlayer.lastName)}&background=fff&color=ea580c&size=80`}
+                                    src={initialsAvatar(`${selectedPlayer.firstName} ${selectedPlayer.lastName}`, "#ffffff", "#ea580c")}
                                     alt={`${selectedPlayer.firstName} ${selectedPlayer.lastName}`}
                                     className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl ring-4 ring-white/30 shadow-lg shrink-0"
                                 />
@@ -159,7 +160,10 @@ export const AIAnalysisSection = () => {
                             Perfil de Rendimiento
                         </h3>
                         <div className="bg-linear-to-br from-gray-50 to-orange-50/30 rounded-xl p-5 sm:p-6 border border-gray-200">
-                            <p className="text-gray-700 leading-relaxed">{analysisData.performanceProfile}</p>
+                            <p className="text-gray-700 leading-relaxed">
+                                {analysisData.performanceProfile ||
+                                    (analysisData.narrativeSource === "rules" ? analysisData.notice : "")}
+                            </p>
                         </div>
                     </div>
                 </div>

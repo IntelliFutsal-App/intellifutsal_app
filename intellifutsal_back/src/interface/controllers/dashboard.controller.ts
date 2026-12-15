@@ -2,7 +2,7 @@ import { Response } from "express";
 import { DashboardService } from '../../application/services/implementation/dashboard.service';
 import { ErrorHandler } from '../middlewares/error-handler.middleware';
 import { HttpStatus } from '../../core/utilities/status.utility';
-import { AuthRequest } from '../../domain/interfaces';
+import { AuthRequest } from '../middlewares/auth-request.interface';
 
 
 export class DashboardController {

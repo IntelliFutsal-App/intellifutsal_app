@@ -2,6 +2,7 @@ import { FaBrain } from "react-icons/fa";
 import { Button, StatTile } from "@shared/ui";
 import type { PlayerResponse } from "../types";
 import { mapPositionToEs } from "@shared/utils";
+import { initialsAvatar } from "@shared/utils/avatarUtils";
 
 interface PlayerCardProps {
     player: PlayerResponse;
@@ -20,7 +21,7 @@ export const PlayerCard = ({ player, onAnalyze }: PlayerCardProps) => {
             <div className="relative flex items-center space-x-4 mb-4 min-w-0">
                 <div className="relative shrink-0">
                     <img
-                        src={`https://ui-avatars.com/api/?name=${encodeURIComponent(fullName)}&background=ea580c&color=fff`}
+                        src={initialsAvatar(fullName, "#ea580c", "#ffffff")}
                         alt={`Avatar de ${fullName}`}
                         className="w-14 h-14 rounded-xl ring-2 ring-orange-200 group-hover:ring-4 transition-all duration-300 object-cover"
                     />

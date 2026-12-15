@@ -4,6 +4,7 @@ import { BaseModal, Button, InlineLoading } from "@shared/ui";
 import type { TeamResponse } from "@features/team";
 import { playerService, type PlayerResponse } from "@features/player";
 import { mapPositionToEs } from "@shared/utils";
+import { initialsAvatar } from "@shared/utils/avatarUtils";
 
 interface TeamPlayersModalProps {
     isOpen: boolean;
@@ -116,7 +117,7 @@ export const TeamPlayersModal = ({ isOpen, onClose, team, onManageAll }: TeamPla
                                         className="flex items-center gap-3 p-4 hover:bg-gray-50 transition-colors border-b border-gray-100 last:border-0"
                                     >
                                         <img
-                                            src={`https://ui-avatars.com/api/?name=${encodeURIComponent(fullName)}&background=ea580c&color=fff&size=48`}
+                                            src={initialsAvatar(fullName, "#ea580c", "#ffffff")}
                                             alt={fullName}
                                             className="w-12 h-12 rounded-lg ring-2 ring-orange-200"
                                         />

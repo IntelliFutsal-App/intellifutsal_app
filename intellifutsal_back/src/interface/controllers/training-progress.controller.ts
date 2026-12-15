@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import { HttpStatus } from '../../core/utilities/status.utility';
 import { TrainingProgressService } from '../../application/services/implementation/training-progress.service';
 import { ErrorHandler } from '../middlewares/error-handler.middleware';
-import { AuthRequest } from '../../domain/interfaces';
+import { AuthRequest } from '../middlewares/auth-request.interface';
 
 
 export class TrainingProgressController {

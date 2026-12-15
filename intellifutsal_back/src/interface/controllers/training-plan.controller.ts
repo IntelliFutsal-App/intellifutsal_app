@@ -1,15 +1,16 @@
 import { Request, Response } from "express";
 import { HttpStatus } from '../../core/utilities/status.utility';
 import { TrainingPlanService } from '../../application/services/implementation/training-plan.service';
+import { buildProfilingService } from '../../composition/profiling.composition';
 import { ErrorHandler } from '../middlewares/error-handler.middleware';
-import { AuthRequest } from '../../domain/interfaces';
+import { AuthRequest } from '../middlewares/auth-request.interface';
 
 
 export class TrainingPlanController {
     private readonly trainingPlanService: TrainingPlanService;
 
     constructor() {
-        this.trainingPlanService = new TrainingPlanService();
+        this.trainingPlanService = new TrainingPlanService(buildProfilingService());
     }
 
     public findAll = async (req: Request, res: Response) => {

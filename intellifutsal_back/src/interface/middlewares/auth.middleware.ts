@@ -1,6 +1,7 @@
 import { NextFunction, Response } from "express";
 import jwt from "jsonwebtoken";
-import { AuthRequest, JwtPayload } from '../../domain/interfaces';
+import { JwtPayload } from '../../domain/interfaces';
+import { AuthRequest } from './auth-request.interface';
 import { UnauthorizedException } from "../../domain/exceptions";
 import { JWT_INVALID_OR_EXPIRED, JWT_NOT_PROVIDED } from '../../core/utilities/messages.utility';
 import { JwtDataSource } from "../../core/config/jwt-source.config";

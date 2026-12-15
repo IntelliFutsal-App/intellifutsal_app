@@ -27,7 +27,7 @@ export const PerformanceMetricsCard = ({ metrics }: PerformanceMetricsCardProps)
         { label: "Altura", value: `${metrics.height}m`, icon: FaRunning, color: "green" },
         { label: "Peso", value: `${metrics.weight}kg`, icon: FaDumbbell, color: "purple" },
         { label: "IMC", value: metrics.bmi.toFixed(1), icon: FaChartLine, color: "orange" },
-        { label: "Salto Alto", value: `${metrics.highJump}cm`, icon: FaTrophy, color: "blue" },
+        { label: "Salto Alto", value: `${metrics.highJump} m`, icon: FaTrophy, color: "blue" },
         { label: "30 Metros", value: `${metrics.thirtyMetersTime}s`, icon: FaRunning, color: "green" }
     ];
 

@@ -44,3 +44,20 @@ export const mapPositionToEs = (
 
     return opts?.unknownPrefix ? `${opts.unknownPrefix}${pretty}` : pretty;
 };
+
+/**
+ * Canonical futsal role for a free-text label, so that labels coming from the
+ * coach ("Portero", "GOALKEEPER") and from the inference service ("Perfil para
+ * posición 'Arquero'") compare as the same role.
+ */
+export const canonicalRole = (label: unknown): PlayerPosition | "" => {
+    const text = String(label ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+    if (/(goalkeeper|portero|arquero)/.test(text)) return "GOALKEEPER";
+    if (/(fixo|cierre|poste)/.test(text)) return "FIXO";
+    if (/(pivot)/.test(text)) return "PIVOT";
+    if (/(winger|\bala\b)/.test(text)) return "WINGER";
+    return "";
+};

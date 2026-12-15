@@ -1,15 +1,82 @@
+import logging
+from collections import Counter
+
 import openai
 from typing import Dict, List, Any
 from app.core import Config
 from app.domain import PHYSICAL_CONDITION_CHARACTERISTICS, POSITION_PHYSICAL_RECOMMENDATIONS
 
+logger = logging.getLogger(__name__)
+
+RULES_NOTICE = ("Narrativa generada por reglas del dominio: el servicio de lenguaje "
+                "no está disponible, por lo que se muestran las prescripciones "
+                "deterministas de la capa de conocimiento.")
+
 
 class OpenAIService:
-    """Service for integration with the OpenAI API."""
-    
+    """Optional narrative layer over the deterministic knowledge layer.
+
+    The cluster assignment and the prescriptions always come from the
+    nearest-centroid models and from ``app/domain/constants.py``. The language
+    model only rewrites them as prose. When it is not configured or fails, the
+    service degrades to the rule-based content (``narrativeSource == "rules"``)
+    instead of failing, and never returns stack traces to the client.
+    """
+
     def __init__(self):
         """Initializes the service with the OpenAI API key."""
         openai.api_key = Config.OPENAI_API_KEY
+
+    @staticmethod
+    def _rules_for(position_category: int, physical_category: int):
+        physical_info = PHYSICAL_CONDITION_CHARACTERISTICS.get(physical_category, {})
+        specific = POSITION_PHYSICAL_RECOMMENDATIONS.get(position_category, {}).get(physical_category, [])
+        return physical_info, list(specific)
+
+    def rule_based_player_profile(self, features: List[float], position_category: int,
+                                  physical_category: int, feature_names: List[str],
+                                  reason: str = "") -> Dict[str, Any]:
+        """Deterministic analysis built only from the knowledge layer."""
+        physical_info, specific = self._rules_for(position_category, physical_category)
+        recommendations = specific + [r for r in physical_info.get("training_recommendations", [])
+                                      if r not in specific]
+        return {
+            "success": True,
+            "narrativeSource": "rules",
+            "notice": RULES_NOTICE,
+            "reason": reason,
+            "positionCategory": position_category,
+            "physicalCategory": physical_category,
+            "generalAnalysis": physical_info.get("description", ""),
+            "strengths": list(physical_info.get("strengths", [])),
+            "weaknesses": list(physical_info.get("development_areas", [])),
+            "trainingRecommendations": recommendations,
+            "performanceProfile": "",
+            "rawAnalysis": "",
+            "rawFeatures": {name: value for name, value in zip(feature_names, features)},
+        }
+
+    @staticmethod
+    def rule_based_team(team_data: Dict[str, Any], reason: str = "") -> Dict[str, Any]:
+        """Deterministic team summary: profile and role composition only."""
+        physical = Counter(team_data.get("physicalConditions", []))
+        positions = Counter(team_data.get("positions", []))
+        summary = "; ".join(f"{name}: {n}" for name, n in physical.most_common())
+        roles = "; ".join(f"{name}: {n}" for name, n in positions.most_common())
+        return {
+            "success": True,
+            "narrativeSource": "rules",
+            "notice": RULES_NOTICE,
+            "reason": reason,
+            "generalAnalysis": (f"{team_data.get('playerCount', 0)} jugadores analizados. "
+                                f"Perfiles: {summary}. Roles sugeridos: {roles}."),
+            "teamStrengths": [],
+            "teamWeaknesses": [],
+            "tacticalRecommendations": [],
+            "trainingRecommendations": [],
+            "lineupAdjustments": "",
+            "rawAnalysis": "",
+        }
     
     def analyze_player_profile(self, features: List[float], position_category: int, 
                                 physical_category: int, feature_names: List[str]) -> Dict[str, Any]:
@@ -26,10 +93,8 @@ class OpenAIService:
             Dictionary with the detailed profile analysis.
         """
         if not Config.OPENAI_API_KEY:
-            return {
-                "error": "API key not configured",
-                "analysis": "No se pudo realizar el análisis detallado. Configure la clave de API de OpenAI."
-            }
+            return self.rule_based_player_profile(features, position_category, physical_category,
+                                                  feature_names, reason="llm_not_configured")
         
         try:
             player_data = {name: value for name, value in zip(feature_names, features)}
@@ -43,7 +108,7 @@ class OpenAIService:
             prompt = self._build_analysis_prompt(player_data, position_category, physical_category, physical_info, specific_recommendations)
             
             response = openai.ChatCompletion.create(
-                model="gpt-4o",
+                model=Config.LLM_MODEL,
                 messages=[
                     {
                         "role": "system", "content": (
@@ -85,8 +150,9 @@ class OpenAIService:
                     },
                     {"role": "user", "content": prompt}
                 ],
-                temperature=0.5,
-                max_tokens=150
+                temperature=Config.LLM_TEMPERATURE,
+                max_tokens=Config.LLM_MAX_TOKENS,
+                request_timeout=Config.LLM_TIMEOUT
             )
             
             content = response.choices[0].message.content
@@ -140,6 +206,7 @@ class OpenAIService:
             
             return {
                 "success": True,
+                "narrativeSource": "llm",
                 "positionCategory": position_category,
                 "physicalCategory": physical_category,
                 "generalAnalysis": general_analysis,
@@ -151,13 +218,10 @@ class OpenAIService:
                 "rawFeatures": player_data
             }
             
-        except Exception as e:
-            import traceback
-            return {
-                "error": str(e),
-                "traceback": traceback.format_exc(),
-                "analysis": "No se pudo completar el análisis. Error en la integración con OpenAI."
-            }
+        except Exception:
+            logger.exception("LLM narrative failed; falling back to rule-based analysis")
+            return self.rule_based_player_profile(features, position_category, physical_category,
+                                                  feature_names, reason="llm_unavailable")
     
     def _build_analysis_prompt(self, player_data: Dict[str, float], position_category: int, 
                                 physical_category: int, physical_info: Dict[str, Any],
@@ -227,16 +291,21 @@ class OpenAIService:
             Dictionary with the detailed team analysis.
         """
         if not Config.OPENAI_API_KEY:
-            return {
-                "error": "API key not configured",
-                "analysis": "No se pudo realizar el análisis detallado. Configure la clave de API de OpenAI."
-            }
+            return self.rule_based_team(team_data, reason="llm_not_configured")
         
         try:
-            prompt = self._build_team_analysis_prompt(team_data)
+            # Athlete names never leave the server: the prompt uses aliases,
+            # which are mapped back to the names in the parsed response.
+            aliases = {}
+            safe_profiles = []
+            for i, profile in enumerate(team_data.get("playerProfiles", []), start=1):
+                alias = f"Jugador {i:02d}"
+                aliases[alias] = str(profile.get("name", alias))
+                safe_profiles.append({**profile, "name": alias})
+            prompt = self._build_team_analysis_prompt({**team_data, "playerProfiles": safe_profiles})
             
             response = openai.ChatCompletion.create(
-                model="gpt-4o",
+                model=Config.LLM_MODEL,
                 messages=[
                     {
                         "role": "system", "content": (
@@ -283,8 +352,9 @@ class OpenAIService:
                     },
                     {"role": "user", "content": prompt}
                 ],
-                temperature=0.5,
-                max_tokens=150
+                temperature=Config.LLM_TEMPERATURE,
+                max_tokens=Config.LLM_MAX_TOKENS,
+                request_timeout=Config.LLM_TIMEOUT
             )
             
             content = response.choices[0].message.content
@@ -342,24 +412,26 @@ class OpenAIService:
             if content and not general_analysis and not team_strengths and not team_weaknesses and not tactical_recommendations and not training_suggestions and not lineup_adjustments:
                 general_analysis = content.strip()
             
+            def restore(text):
+                for alias in sorted(aliases, key=len, reverse=True):
+                    text = text.replace(alias, aliases[alias])
+                return text
+
             return {
                 "success": True,
-                "generalAnalysis": general_analysis,
-                "teamStrengths": team_strengths,
-                "teamWeaknesses": team_weaknesses,
-                "tacticalRecommendations": tactical_recommendations,
-                "trainingRecommendations": training_suggestions,
-                "lineupAdjustments": lineup_adjustments,
-                "rawAnalysis": content
+                "narrativeSource": "llm",
+                "generalAnalysis": restore(general_analysis),
+                "teamStrengths": [restore(t) for t in team_strengths],
+                "teamWeaknesses": [restore(t) for t in team_weaknesses],
+                "tacticalRecommendations": [restore(t) for t in tactical_recommendations],
+                "trainingRecommendations": [restore(t) for t in training_suggestions],
+                "lineupAdjustments": restore(lineup_adjustments),
+                "rawAnalysis": restore(content)
             }
             
-        except Exception as e:
-            import traceback
-            return {
-                "error": str(e),
-                "traceback": traceback.format_exc(),
-                "analysis": "No se pudo completar el análisis. Error en la integración con OpenAI."
-            }
+        except Exception:
+            logger.exception("LLM team narrative failed; falling back to rule-based summary")
+            return self.rule_based_team(team_data, reason="llm_unavailable")
 
     def _build_team_analysis_prompt(self, team_data: Dict[str, float]) -> str:
         """

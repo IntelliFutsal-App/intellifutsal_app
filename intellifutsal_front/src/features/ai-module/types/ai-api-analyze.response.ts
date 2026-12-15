@@ -14,4 +14,7 @@ export interface AiApiAnalyzeResponse {
     rawAnalysis: string;
     rawFeatures: AiApiRequest;
     success: boolean;
+    /** "rules" when the language model is unavailable and the knowledge layer is shown verbatim. */
+    narrativeSource?: "llm" | "rules";
+    notice?: string;
 };

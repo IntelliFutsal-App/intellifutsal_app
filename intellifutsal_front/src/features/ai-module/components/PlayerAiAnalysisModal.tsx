@@ -3,6 +3,7 @@ import { FaBrain, FaChartLine, FaDumbbell, FaExclamationTriangle, FaCheckCircle 
 import { BaseModal, Button } from "@shared/ui";
 import type { PlayerResponse } from "@features/player";
 import { mapPositionToEs } from "@shared/utils";
+import { initialsAvatar } from "@shared/utils/avatarUtils";
 
 interface PlayerAiAnalysisModalProps {
     isOpen: boolean;
@@ -63,7 +64,7 @@ export const PlayerAiAnalysisModal = ({
                 <div className="bg-linear-to-br from-purple-50 to-purple-100/30 rounded-xl p-5 border border-purple-200">
                     <div className="flex items-center gap-3 mb-4">
                         <img
-                            src={`https://ui-avatars.com/api/?name=${encodeURIComponent(fullName)}&background=7c3aed&color=fff`}
+                            src={initialsAvatar(fullName, "#7c3aed", "#ffffff")}
                             alt={fullName}
                             className="w-16 h-16 rounded-xl ring-4 ring-purple-200"
                         />

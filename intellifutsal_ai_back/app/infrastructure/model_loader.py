@@ -3,6 +3,7 @@ from typing import Any, Dict, List
 from app.domain import ModelInterface, FEATURES
 from app.core import Config
 from app.exceptions import ModelLoadError
+from app.infrastructure.centroid_model import NearestCentroidModelAdapter
 
 
 class PickleModelLoader:
@@ -89,3 +90,21 @@ class SklearnModelAdapter(ModelInterface):
             )
 
         return errors
+
+
+def load_model_adapter(model_path: str, scaler_path: str = None) -> ModelInterface:
+    """
+    Builds the ModelInterface implementation that matches the artifact on disk.
+
+    ``*.json`` artifacts are nearest-centroid models (scaler embedded, no
+    pickle); ``*.pkl`` artifacts are legacy scikit-learn estimators that need a
+    separate pickled scaler. Callers depend only on the returned port.
+    """
+    if not model_path:
+        raise ModelLoadError("Ruta de modelo vacía")
+    if model_path.lower().endswith(".json"):
+        return NearestCentroidModelAdapter.from_json(model_path)
+    if not scaler_path:
+        raise ModelLoadError(f"El modelo {model_path} requiere un escalador (.pkl)")
+    return SklearnModelAdapter(PickleModelLoader.load_model(model_path),
+                               PickleModelLoader.load_model(scaler_path))

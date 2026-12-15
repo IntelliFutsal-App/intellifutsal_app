@@ -6,6 +6,7 @@ import { TeamSelectorModal } from "@features/team";
 import { useAuth, useProfile } from "@shared/hooks";
 import { useMemo, useState } from "react";
 import { FaChevronDown, FaPencilAlt } from "react-icons/fa";
+import { initialsAvatar } from "@shared/utils/avatarUtils";
 
 interface TopBarProps {
     user: User;
@@ -30,7 +31,7 @@ export const TopBar = ({
     );
 
     const avatarSrc = useMemo(() => {
-        return `https://ui-avatars.com/api/?name=${encodeURIComponent(fullName)}&background=ea580c&color=fff&size=64`;
+        return initialsAvatar(fullName, "#ea580c", "#ffffff");
     }, [fullName]);
 
     const activeTeam = useMemo(() => {

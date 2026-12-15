@@ -7,7 +7,7 @@ import { validateRequest } from '../../../core/utilities/validations.utility';
 import { createTrainingPlanSchema } from "../../dto";
 import { TrainingPlanStatus } from '../../../domain/interfaces/enums';
 import { PlayerRepository, TeamRepository } from '../../../infrastructure/repository';
-import { AiApiService } from "./ai-api.service";
+import { IAiApiService } from "../ai-api.service.interface";
 import { ITrainingPlanService } from "../training-plan.service.interface";
 
 
@@ -17,15 +17,16 @@ export class TrainingPlanService implements ITrainingPlanService {
     private readonly clusterRepository: ClusterRepository;
     private readonly playerRepository: PlayerRepository;
     private readonly teamRepository: TeamRepository;
-    private readonly aiApiService: AiApiService;
+    private readonly aiApiService: IAiApiService;
 
-    constructor() {
+    // The profiling port is injected by the composition root (src/composition).
+    constructor(aiApiService: IAiApiService) {
         this.trainingPlanRepository = new TrainingPlanRepository();
         this.coachRepository = new CoachRepository();
         this.clusterRepository = new ClusterRepository();
         this.playerRepository = new PlayerRepository();
         this.teamRepository = new TeamRepository();
-        this.aiApiService = new AiApiService();
+        this.aiApiService = aiApiService;
     }
 
     public findAll = async (): Promise<TrainingPlanResponse[]> => {

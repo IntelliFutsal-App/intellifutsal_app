@@ -8,6 +8,7 @@ import { useUpdateProfile } from "../hooks";
 import { updateCoachSchema, type CoachResponse, type UpdateCoachSchema } from "@features/coach";
 import { updatePlayerSchema, type PlayerResponse, type Position, type UpdatePlayerSchema } from "@features/player";
 import { updateCredentialSchema, type UpdateCredentialSchema } from "../schemas";
+import { initialsAvatar } from "@shared/utils/avatarUtils";
 
 type TabId = "profile" | "metrics" | "credential";
 
@@ -152,7 +153,7 @@ export const EditProfileModal = ({ isOpen, onClose }: EditProfileModalProps) => 
         >
             <div className="flex items-center gap-4 mb-6 p-4 bg-linear-to-r from-gray-50 to-orange-50/30 rounded-xl border border-gray-100">
                 <img
-                    src={`https://ui-avatars.com/api/?name=${encodeURIComponent(`${profile?.firstName ?? ""} ${profile?.lastName ?? ""}`)}&background=ea580c&color=fff&size=80`}
+                    src={initialsAvatar(`${profile?.firstName ?? ""} ${profile?.lastName ?? ""}`, "#ea580c", "#ffffff")}
                     alt="Avatar"
                     className="w-14 h-14 rounded-full ring-2 ring-orange-200 shrink-0"
                 />
